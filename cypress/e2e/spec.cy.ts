@@ -6,9 +6,9 @@ describe("todo", () => {
     cy.get("li").last().contains("Walk all the cats");
   });
 
-  it("should delete the first todo", () => {
+  it("should be able to delete todo", () => {
     cy.visit("http://localhost:3000");
-    cy.contains("Feed the cat").find("button").click();
+    cy.contains("Feed the cat").parents("li").find("button").click();
     cy.get("li").should("have.length", 2);
     cy.contains("Feed the cat").should("not.exist");
   });
