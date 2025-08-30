@@ -14,7 +14,21 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Todo {
-  id String @id @default(auto()) @map("_id") @db.ObjectId
-  text String
+model TrainingSession {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  date        String
+  weather     String
+  temperature Int
+  helmet      String
+  jacket      String
+  jersey      String
+  shorts      String
+  shoes       String
+  gloves      String
+  accessories String
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("training_sessions")
 }

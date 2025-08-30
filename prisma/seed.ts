@@ -1,4 +1,4 @@
-import { Todo } from "@/generated/prisma";
+
 import { db } from "./db";
 
 async function main() {
@@ -17,14 +17,7 @@ async function main() {
     },
   ];
 
-  for (const { id, ...todo } of mockedTodos) {
-    await db.todo.upsert({
-      where: { id },
-      update: todo,
-      create: { id, ...todo },
-    });
-  }
-}
+
 
 main()
   .then(async () => {
