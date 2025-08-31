@@ -8,37 +8,37 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState<"form" | "sessions">("form");
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <div className="bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-6">
-          <h1 className="text-3xl font-bold text-center text-gray-800">
+    <div className="min-h-screen bg-white border-t-8 border-black">
+      <div className="bg-mauve-200 border-b-8 border-black">
+        <div className="container mx-auto px-6 py-8 text-center">
+          <h1 className="text-5xl font-extrabold uppercase text-black mb-2">
             Gear Tracker
           </h1>
-          <p className="text-center text-gray-600 mt-2">
+          <p className="text-black font-mono">
             Track what you wear for different weather conditions
           </p>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-6">
+      <div className="container mx-auto px-6 py-8">
         <div className="flex justify-center mb-8">
-          <div className="bg-white rounded-lg p-1 shadow-md border">
+          <div className="flex border-4 border-black">
             <button
               onClick={() => setActiveTab("form")}
-              className={`px-6 py-3 rounded-md font-medium transition-all duration-200 ${
+              className={`px-8 py-4 font-bold uppercase border-r-4 border-black transition-colors duration-200 ${
                 activeTab === "form"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-gray-600 hover:bg-gray-100 hover:text-gray-800"
+                  ? "bg-black text-white"
+                  : "bg-white text-black hover:bg-moss-200"
               }`}
             >
               Log Session
             </button>
             <button
               onClick={() => setActiveTab("sessions")}
-              className={`px-6 py-3 rounded-md font-medium transition-all duration-200 ${
+              className={`px-8 py-4 font-bold uppercase transition-colors duration-200 ${
                 activeTab === "sessions"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-gray-600 hover:bg-gray-100 hover:text-gray-800"
+                  ? "bg-black text-white"
+                  : "bg-white text-black hover:bg-moss-200"
               }`}
             >
               View Sessions
@@ -46,14 +46,14 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="transition-opacity duration-300">
+        <div>
           {activeTab === "form" && <TrainingForm />}
           {activeTab === "sessions" && <SessionsList />}
         </div>
       </div>
 
-      <div className="bg-white border-t mt-16">
-        <div className="container mx-auto px-4 py-6 text-center text-gray-500 text-sm">
+      <div className="bg-brown-200 border-t-8 border-black mt-16">
+        <div className="container mx-auto px-6 py-8 text-center font-mono text-black">
           <p>Keep track of your gear combinations to find what works best!</p>
         </div>
       </div>
