@@ -34,3 +34,32 @@ export const useCreateSession = () => {
     },
   });
 };
+
+export const useDeleteSession = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const response = await fetch(`${API_BASE}/${id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) throw new Error("Failed to delete session");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["training-sessions"] });
+    },
+  });
+};
+
+export const useTrainingSession = (id: string | undefined) => {
+  return useQuery({
+    queryKey: ["training-session", id],
+    queryFn: async (): Promise<TrainingSession> => {
+      const response = await fetch(`${API_BASE}/${id}`);
+      if (!response.ok) throw new Error("Failed to fetch session");
+      return response.json();
+    },
+    enabled: !!id,
+  });
+};
