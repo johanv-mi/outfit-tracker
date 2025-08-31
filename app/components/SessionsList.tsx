@@ -93,7 +93,7 @@ const SessionsList: React.FC = () => {
       <div className="grid gap-6">
         {sessions.map((session: TrainingSession) => (
           <div
-            key={session._id}
+            key={String(session._id)}
             className="bg-white p-6 border-4 border-black font-mono"
           >
             <div className="flex justify-between items-start mb-4">
