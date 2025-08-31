@@ -10,6 +10,6 @@ export interface TrainingSession {
   shoes: string;
   gloves: string;
   accessories: string;
-  notes?: string;
+  notes?: string | null;
   createdAt?: Date;
 }
