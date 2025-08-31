@@ -80,7 +80,7 @@ const SessionsList: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-8 border-4 border-black bg-white">
+    <div className="max-w-4xl mx-auto p-8 border-4 border-black bg-rose-300">
       <div className="flex justify-between items-center mb-8">
         <h2 className="text-3xl font-extrabold uppercase border-b-4 border-black pb-2">
           Training Sessions
@@ -94,14 +94,14 @@ const SessionsList: React.FC = () => {
         {sessions.map((session: TrainingSession) => (
           <div
             key={session._id}
-            className="bg-moss-100 p-6 border-4 border-black font-mono"
+            className="bg-white p-6 border-4 border-black font-mono"
           >
             <div className="flex justify-between items-start mb-4">
               <div className="flex items-center gap-3">
                 <span className="font-extrabold text-lg">
                   {formatDate(session.date)}
                 </span>
-                <span className="text-sm bg-brown-200 border-4 border-black px-3 py-1 uppercase flex items-center gap-1">
+                <span className="text-sm  border-4 border-black px-3 py-1 uppercase flex items-center gap-1">
                   {getWeatherEmoji(session.weather)} {session.weather} -{" "}
                   {session.temperature}°C
                 </span>
@@ -117,43 +117,43 @@ const SessionsList: React.FC = () => {
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-sm mb-4">
               {session.helmet && (
-                <div className="p-3 border-4 border-black bg-mauve-100">
+                <div className="p-3 border-4 border-black ">
                   <div className="font-bold uppercase">Helmet</div>
                   <div>{session.helmet}</div>
                 </div>
               )}
               {session.jacket && (
-                <div className="p-3 border-4 border-black bg-mauve-100">
+                <div className="p-3 border-4 border-black ">
                   <div className="font-bold uppercase">Jacket</div>
                   <div>{session.jacket}</div>
                 </div>
               )}
               {session.jersey && (
-                <div className="p-3 border-4 border-black bg-mauve-100">
+                <div className="p-3 border-4 border-black ">
                   <div className="font-bold uppercase">Jersey</div>
                   <div>{session.jersey}</div>
                 </div>
               )}
               {session.shorts && (
-                <div className="p-3 border-4 border-black bg-mauve-100">
+                <div className="p-3 border-4 border-black">
                   <div className="font-bold uppercase">Shorts</div>
                   <div>{session.shorts}</div>
                 </div>
               )}
               {session.shoes && (
-                <div className="p-3 border-4 border-black bg-mauve-100">
+                <div className="p-3 border-4 border-black">
                   <div className="font-bold uppercase">Shoes</div>
                   <div>{session.shoes}</div>
                 </div>
               )}
               {session.gloves && (
-                <div className="p-3 border-4 border-black bg-mauve-100">
+                <div className="p-3 border-4 border-black">
                   <div className="font-bold uppercase">Gloves</div>
                   <div>{session.gloves}</div>
                 </div>
               )}
               {session.accessories && (
-                <div className="p-3 border-4 border-black bg-mauve-100">
+                <div className="p-3 border-4 border-black">
                   <div className="font-bold uppercase">Accessories</div>
                   <div>{session.accessories}</div>
                 </div>

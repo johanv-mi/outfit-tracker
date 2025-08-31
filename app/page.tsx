@@ -8,8 +8,8 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState<"form" | "sessions">("form");
 
   return (
-    <div className="min-h-screen bg-white border-t-8 border-black">
-      <div className="bg-mauve-200 border-b-8 border-black">
+    <div className="min-h-screen bg-sky-300 border-t-8 border-black">
+      <div className="bg-rose-300 border-b-8 border-black">
         <div className="container mx-auto px-6 py-8 text-center">
           <h1 className="text-5xl font-extrabold uppercase text-black mb-2">
             Gear Tracker
@@ -52,7 +52,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="bg-brown-200 border-t-8 border-black mt-16">
+      <div className="bg-yellow-700 border-t-8 border-black mt-16">
         <div className="container mx-auto px-6 py-8 text-center font-mono text-black">
           <p>Keep track of your gear combinations to find what works best!</p>
         </div>

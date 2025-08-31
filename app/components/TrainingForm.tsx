@@ -69,7 +69,7 @@ const TrainingForm: React.FC = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="max-w-3xl mx-auto p-8 bg-white border-4 border-black"
+      className="max-w-3xl mx-auto p-8 bg-rose-300 border-4 border-black"
     >
       <h2 className="text-4xl font-extrabold mb-8 text-black uppercase tracking-tight border-b-4 border-black pb-2">
         Log Training Session
@@ -86,7 +86,7 @@ const TrainingForm: React.FC = () => {
             value={formData.date}
             onChange={handleChange}
             required
-            className="w-full p-3 border-4 border-black bg-mauve-200 text-black font-mono"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono"
           />
         </div>
 
@@ -99,7 +99,7 @@ const TrainingForm: React.FC = () => {
             value={formData.weather}
             onChange={handleChange}
             required
-            className="w-full p-3 border-4 border-black bg-moss-200 text-black font-mono"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono"
           >
             <option value="">Select weather</option>
             <option value="sunny">Sunny</option>
@@ -120,7 +120,7 @@ const TrainingForm: React.FC = () => {
             value={formData.temperature}
             onChange={handleChange}
             required
-            className="w-full p-3 border-4 border-black bg-brown-200 text-black font-mono"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono"
           />
         </div>
 
@@ -134,7 +134,7 @@ const TrainingForm: React.FC = () => {
             value={formData.helmet}
             onChange={handleChange}
             placeholder="e.g., Giro Aether"
-            className="w-full p-3 border-4 border-black bg-mauve-100 text-black font-mono placeholder-black"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
           />
         </div>
 
@@ -148,7 +148,7 @@ const TrainingForm: React.FC = () => {
             value={formData.jacket}
             onChange={handleChange}
             placeholder="e.g., Castelli Perfetto"
-            className="w-full p-3 border-4 border-black bg-mauve-100 text-black font-mono placeholder-black"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
           />
         </div>
 
@@ -162,7 +162,7 @@ const TrainingForm: React.FC = () => {
             value={formData.jersey}
             onChange={handleChange}
             placeholder="e.g., Team Sky Long Sleeve"
-            className="w-full p-3 border-4 border-black bg-mauve-100 text-black font-mono placeholder-black"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
           />
         </div>
 
@@ -176,7 +176,7 @@ const TrainingForm: React.FC = () => {
             value={formData.shorts}
             onChange={handleChange}
             placeholder="e.g., Rapha Core Bib Shorts"
-            className="w-full p-3 border-4 border-black bg-mauve-100 text-black font-mono placeholder-black"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
           />
         </div>
 
@@ -190,7 +190,7 @@ const TrainingForm: React.FC = () => {
             value={formData.shoes}
             onChange={handleChange}
             placeholder="e.g., Specialized S-Works"
-            className="w-full p-3 border-4 border-black bg-mauve-100 text-black font-mono placeholder-black"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
           />
         </div>
 
@@ -204,7 +204,7 @@ const TrainingForm: React.FC = () => {
             value={formData.gloves}
             onChange={handleChange}
             placeholder="e.g., Castelli Diluvio"
-            className="w-full p-3 border-4 border-black bg-mauve-100 text-black font-mono placeholder-black"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
           />
         </div>
 
@@ -218,7 +218,7 @@ const TrainingForm: React.FC = () => {
             value={formData.accessories}
             onChange={handleChange}
             placeholder="e.g., Leg warmers, arm warmers"
-            className="w-full p-3 border-4 border-black bg-mauve-100 text-black font-mono placeholder-black"
+            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
           />
         </div>
       </div>
@@ -233,7 +233,7 @@ const TrainingForm: React.FC = () => {
           onChange={handleChange}
           placeholder="How did this gear combination work?"
           rows={3}
-          className="w-full p-3 border-4 border-black bg-mauve-100 text-black font-mono placeholder-black"
+          className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
         />
       </div>
 
