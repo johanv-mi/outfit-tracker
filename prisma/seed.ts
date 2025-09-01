@@ -1,30 +1,46 @@
-
 import { db } from "./db";
 
-async function main() {
-  const mockedTodos: Todo[] = [
+export async function seedTrainingSessions() {
+  const mockedSessions = [
     {
-      id: "68adb31a0c2c50f13d0a64f3",
-      text: "Feed the cat",
+      date: "2025-09-01",
+      weather: "sunny",
+      temperature: 25,
+      helmet: "Giro Aether",
+      jacket: "Castelli Perfetto",
+      jersey: "Team Sky Long Sleeve",
+      shorts: "Rapha Core Bib Shorts",
+      shoes: "Specialized S-Works",
+      gloves: "Castelli Diluvio",
+      accessories: "Leg warmers",
+      notes: "Seeded session for testing",
     },
     {
-      id: "68adb31a0c2c50f13d0a64f4",
-      text: "Ignore the dog",
-    },
-    {
-      id: "68adb31a0c2c50f13d0a64f5",
-      text: "Walk all the cats",
+      date: "2025-09-02",
+      weather: "cloudy",
+      temperature: 18,
+      helmet: "Kask Protone",
+      jacket: "Rapha Classic",
+      jersey: "Ineos Jersey",
+      shorts: "Assos Shorts",
+      shoes: "Shimano RC9",
+      gloves: "Pearl Izumi",
+      accessories: "Neck gaiter",
+      notes: "Another seeded session",
     },
   ];
 
+  await db.trainingSession.createMany({ data: mockedSessions });
+}
 
-
-main()
-  .then(async () => {
-    await db.$disconnect();
-  })
-  .catch(async (e) => {
-    console.error(e);
-    await db.$disconnect();
-    process.exit(1);
-  });
+if (require.main === module) {
+  seedTrainingSessions()
+    .then(async () => {
+      await db.$disconnect();
+    })
+    .catch(async (e) => {
+      console.error(e);
+      await db.$disconnect();
+      process.exit(1);
+    });
+}
