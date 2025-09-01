@@ -53,7 +53,11 @@ const SessionsList: React.FC = () => {
       try {
         await deleteSession.mutateAsync(id);
       } catch (error) {
-        alert("Failed to delete session. Please try again.");
+        if (error instanceof Error) {
+          alert(`Failed to delete session: ${error.message}`);
+        } else {
+          alert("Failed to delete session, please try again");
+        }
       }
     }
   };

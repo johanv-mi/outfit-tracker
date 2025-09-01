@@ -50,7 +50,11 @@ const TrainingForm: React.FC = () => {
       });
       alert("Training session saved!");
     } catch (error) {
-      alert("Failed to save session");
+      if (error instanceof Error) {
+        alert(`Failed to save session: ${error.message}`);
+      } else {
+        alert("Failed to save session");
+      }
     }
   };
 
