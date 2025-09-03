@@ -1,6 +1,6 @@
 import { TrainingSession } from "@/generated/prisma";
 import { useCreateSession } from "@/hooks/useTrainginSessions";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type TrainingFormData = Omit<
   TrainingSession,
@@ -23,6 +23,27 @@ const TrainingForm: React.FC = () => {
     accessories: "",
     notes: "",
   });
+
+  useEffect(() => {
+    const fetchWeather = async () => {
+      try {
+        const res = await fetch("/api/weather");
+        if (!res.ok) throw new Error("Weather fetch failed");
+        const data = await res.json();
+
+        setFormData((prev) => ({
+          ...prev,
+
+          weather: prev.weather || data.weather || "",
+          temperature: prev.temperature ?? data.temperature ?? "",
+        }));
+      } catch (err) {
+        console.error("Failed to fetch weather", err);
+      }
+    };
+
+    fetchWeather();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

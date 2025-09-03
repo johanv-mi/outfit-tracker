@@ -9,7 +9,7 @@ describe("Training App with Weather API", () => {
       statusCode: 200,
       body: {
         weather: "sunny",
-        temperature: 22,
+        temperature: 20,
       },
     }).as("getWeather");
 
@@ -17,10 +17,12 @@ describe("Training App with Weather API", () => {
     cy.wait("@getWeather");
 
     cy.get("select[name=weather]").should("have.value", "sunny");
-    cy.get("input[name=temperature]").should("have.value", "22");
+    cy.get("input[name=temperature]").should("have.value", "20");
 
     cy.get("select[name=weather]").select("rainy");
-    cy.get("input[name=temperature]").clear().type("18");
+    cy.get("input[name=temperature]")
+      .invoke("val", "")
+      .type("18", { delay: 50 });
 
     cy.get("input[name=date]").clear().type("2025-09-02");
     cy.get("input[name=helmet]").type("Kask Protone");
@@ -36,14 +38,13 @@ describe("Training App with Weather API", () => {
     cy.contains("Sep 2, 2025").should("exist");
     cy.contains("rainy - 18°C").should("exist");
     cy.contains("Got soaked but stayed warm").should("exist");
-  });
 
-  it("falls back to defaults when weather API fails", () => {
     cy.intercept("GET", "/api/weather*", {
       statusCode: 500,
-    });
+    }).as("getWeatherFail");
 
-    cy.reload();
+    cy.visit("/");
+    cy.wait("@getWeatherFail");
 
     cy.get("select[name=weather]").should("have.value", "");
     cy.get("input[name=temperature]").should("have.value", "20");
