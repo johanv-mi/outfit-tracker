@@ -3,6 +3,7 @@
 import { useState } from "react";
 import SessionsList from "./components/SessionsList";
 import TrainingForm from "./components/TrainingForm";
+import WeatherBox from "./components/WeatherBox";
 
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState<"form" | "sessions">("form");
@@ -47,6 +48,9 @@ export default function HomePage() {
         </div>
 
         <div>
+          <div className="mt-10 flex justify-center">
+            <WeatherBox />
+          </div>
           {activeTab === "form" && <TrainingForm />}
           {activeTab === "sessions" && <SessionsList />}
         </div>

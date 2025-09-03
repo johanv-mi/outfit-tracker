@@ -33,9 +33,8 @@ const TrainingForm: React.FC = () => {
 
         setFormData((prev) => ({
           ...prev,
-
           weather: prev.weather || data.weather || "",
-          temperature: prev.temperature ?? data.temperature ?? "",
+          temperature: data.temperature ?? prev.temperature,
         }));
       } catch (err) {
         console.error("Failed to fetch weather", err);
