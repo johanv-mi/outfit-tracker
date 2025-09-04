@@ -1,11 +1,17 @@
 import { TrainingSession } from "@/generated/prisma";
 import { useCreateSession } from "@/hooks/useTrainginSessions";
+import { trainingSessionSchema } from "@/lib/validation";
 import { useEffect, useState } from "react";
+import { z } from "zod";
 
 type TrainingFormData = Omit<
   TrainingSession,
   "id" | "createdAt" | "updatedAt"
 > & { notes?: string };
+
+type ValidationErrors = {
+  [K in keyof TrainingFormData]?: string;
+};
 
 const TrainingForm: React.FC = () => {
   const createSession = useCreateSession();
@@ -23,6 +29,8 @@ const TrainingForm: React.FC = () => {
     accessories: "",
     notes: "",
   });
+
+  const [errors, setErrors] = useState<ValidationErrors>({});
 
   useEffect(() => {
     const fetchWeather = async () => {
@@ -44,8 +52,33 @@ const TrainingForm: React.FC = () => {
     fetchWeather();
   }, []);
 
+  const validateForm = (data: TrainingFormData): boolean => {
+    try {
+      trainingSessionSchema.parse(data);
+      setErrors({});
+      return true;
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        const newErrors: ValidationErrors = {};
+        error.issues.forEach((err) => {
+          if (err.path.length > 0) {
+            const fieldName = err.path[0] as keyof TrainingFormData;
+            newErrors[fieldName] = err.message;
+          }
+        });
+        setErrors(newErrors);
+      }
+      return false;
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!validateForm(formData)) {
+      return;
+    }
+
     try {
       await createSession.mutateAsync({
         ...formData,
@@ -68,6 +101,7 @@ const TrainingForm: React.FC = () => {
         accessories: "",
         notes: "",
       });
+      setErrors({});
       alert("Training session saved!");
     } catch (error) {
       if (error instanceof Error) {
@@ -84,10 +118,25 @@ const TrainingForm: React.FC = () => {
     >
   ) => {
     const { name, value, type } = e.target;
+    const fieldName = name as keyof TrainingFormData;
+
     setFormData((prev) => ({
       ...prev,
       [name]: type === "number" ? Number(value) : value,
     }));
+
+    if (errors[fieldName]) {
+      setErrors((prev) => ({
+        ...prev,
+        [fieldName]: undefined,
+      }));
+    }
+  };
+
+  const getInputClassName = (fieldName: keyof TrainingFormData) => {
+    const baseClass = "w-full p-3 border-4 bg-white text-black font-mono";
+    const errorClass = errors[fieldName] ? "border-red-500" : "border-black";
+    return `${baseClass} ${errorClass}`;
   };
 
   return (
@@ -110,8 +159,11 @@ const TrainingForm: React.FC = () => {
             value={formData.date}
             onChange={handleChange}
             required
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono"
+            className={getInputClassName("date")}
           />
+          {errors.date && (
+            <p className="mt-1 text-red-700 font-bold text-sm">{errors.date}</p>
+          )}
         </div>
 
         <div>
@@ -123,7 +175,7 @@ const TrainingForm: React.FC = () => {
             value={formData.weather}
             onChange={handleChange}
             required
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono"
+            className={getInputClassName("weather")}
           >
             <option value="">Select weather</option>
             <option value="sunny">Sunny</option>
@@ -132,6 +184,11 @@ const TrainingForm: React.FC = () => {
             <option value="windy">Windy</option>
             <option value="cold">Cold</option>
           </select>
+          {errors.weather && (
+            <p className="mt-1 text-red-700 font-bold text-sm">
+              {errors.weather}
+            </p>
+          )}
         </div>
 
         <div>
@@ -144,8 +201,13 @@ const TrainingForm: React.FC = () => {
             value={formData.temperature}
             onChange={handleChange}
             required
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono"
+            className={getInputClassName("temperature")}
           />
+          {errors.temperature && (
+            <p className="mt-1 text-red-700 font-bold text-sm">
+              {errors.temperature}
+            </p>
+          )}
         </div>
 
         <div>
@@ -158,8 +220,13 @@ const TrainingForm: React.FC = () => {
             value={formData.helmet}
             onChange={handleChange}
             placeholder="e.g., Giro Aether"
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
+            className={`${getInputClassName("helmet")} placeholder-black`}
           />
+          {errors.helmet && (
+            <p className="mt-1 text-red-700 font-bold text-sm">
+              {errors.helmet}
+            </p>
+          )}
         </div>
 
         <div>
@@ -172,8 +239,13 @@ const TrainingForm: React.FC = () => {
             value={formData.jacket}
             onChange={handleChange}
             placeholder="e.g., Castelli Perfetto"
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
+            className={`${getInputClassName("jacket")} placeholder-black`}
           />
+          {errors.jacket && (
+            <p className="mt-1 text-red-700 font-bold text-sm">
+              {errors.jacket}
+            </p>
+          )}
         </div>
 
         <div>
@@ -186,8 +258,13 @@ const TrainingForm: React.FC = () => {
             value={formData.jersey}
             onChange={handleChange}
             placeholder="e.g., Team Sky Long Sleeve"
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
+            className={`${getInputClassName("jersey")} placeholder-black`}
           />
+          {errors.jersey && (
+            <p className="mt-1 text-red-700 font-bold text-sm">
+              {errors.jersey}
+            </p>
+          )}
         </div>
 
         <div>
@@ -200,8 +277,13 @@ const TrainingForm: React.FC = () => {
             value={formData.shorts}
             onChange={handleChange}
             placeholder="e.g., Rapha Core Bib Shorts"
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
+            className={`${getInputClassName("shorts")} placeholder-black`}
           />
+          {errors.shorts && (
+            <p className="mt-1 text-red-700 font-bold text-sm">
+              {errors.shorts}
+            </p>
+          )}
         </div>
 
         <div>
@@ -214,8 +296,13 @@ const TrainingForm: React.FC = () => {
             value={formData.shoes}
             onChange={handleChange}
             placeholder="e.g., Specialized S-Works"
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
+            className={`${getInputClassName("shoes")} placeholder-black`}
           />
+          {errors.shoes && (
+            <p className="mt-1 text-red-700 font-bold text-sm">
+              {errors.shoes}
+            </p>
+          )}
         </div>
 
         <div>
@@ -228,8 +315,13 @@ const TrainingForm: React.FC = () => {
             value={formData.gloves}
             onChange={handleChange}
             placeholder="e.g., Castelli Diluvio"
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
+            className={`${getInputClassName("gloves")} placeholder-black`}
           />
+          {errors.gloves && (
+            <p className="mt-1 text-red-700 font-bold text-sm">
+              {errors.gloves}
+            </p>
+          )}
         </div>
 
         <div>
@@ -242,8 +334,13 @@ const TrainingForm: React.FC = () => {
             value={formData.accessories}
             onChange={handleChange}
             placeholder="e.g., Leg warmers, arm warmers"
-            className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
+            className={`${getInputClassName("accessories")} placeholder-black`}
           />
+          {errors.accessories && (
+            <p className="mt-1 text-red-700 font-bold text-sm">
+              {errors.accessories}
+            </p>
+          )}
         </div>
       </div>
 
@@ -257,8 +354,11 @@ const TrainingForm: React.FC = () => {
           onChange={handleChange}
           placeholder="How did this gear combination work?"
           rows={3}
-          className="w-full p-3 border-4 border-black bg-white text-black font-mono placeholder-black"
+          className={`${getInputClassName("notes")} placeholder-black`}
         />
+        {errors.notes && (
+          <p className="mt-1 text-red-700 font-bold text-sm">{errors.notes}</p>
+        )}
       </div>
 
       <button
