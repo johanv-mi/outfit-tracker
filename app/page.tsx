@@ -26,6 +26,7 @@ export default function HomePage() {
           <div className="flex border-4 border-black">
             <button
               onClick={() => setActiveTab("form")}
+              data-cy="log-session"
               className={`px-8 py-4 font-bold uppercase border-r-4 border-black transition-colors duration-200 ${
                 activeTab === "form"
                   ? "bg-black text-white"
@@ -35,6 +36,7 @@ export default function HomePage() {
               Log Session
             </button>
             <button
+              data-cy="view-sessions"
               onClick={() => setActiveTab("sessions")}
               className={`px-8 py-4 font-bold uppercase transition-colors duration-200 ${
                 activeTab === "sessions"

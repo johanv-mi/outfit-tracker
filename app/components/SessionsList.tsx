@@ -4,7 +4,6 @@ import {
   useDeleteSession,
   useTrainingSessions,
 } from "@/hooks/useTrainginSessions";
-import { TrainingSession } from "@/types/training";
 import React from "react";
 
 const SessionsList: React.FC = () => {
@@ -94,18 +93,22 @@ const SessionsList: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid gap-6">
-        {sessions.map((session: TrainingSession) => (
+      <div className="grid gap-6" data-cy="sessions-list">
+        {sessions.map((session) => (
           <div
-            key={String(session.id)}
+            key={session.id}
             className="bg-white p-6 border-4 border-black font-mono"
+            data-cy="session-item"
           >
             <div className="flex justify-between items-start mb-4">
               <div className="flex items-center gap-3">
-                <span className="font-extrabold text-lg">
+                <span className="font-extrabold text-lg" data-cy="session-date">
                   {formatDate(session.date)}
                 </span>
-                <span className="text-sm  border-4 border-black px-3 py-1 uppercase flex items-center gap-1">
+                <span
+                  className="text-sm border-4 border-black px-3 py-1 uppercase flex items-center gap-1"
+                  data-cy="session-weather"
+                >
                   {getWeatherEmoji(session.weather)} {session.weather} -{" "}
                   {session.temperature}°C
                 </span>
@@ -113,6 +116,7 @@ const SessionsList: React.FC = () => {
               <button
                 onClick={() => handleDelete(session.id!)}
                 disabled={deleteSession.isPending}
+                data-cy="delete-button"
                 className="bg-black text-white px-3 py-1 border-4 border-black font-bold uppercase hover:bg-white hover:text-black transition-colors disabled:opacity-50"
               >
                 {deleteSession.isPending ? "Deleting..." : "Delete"}

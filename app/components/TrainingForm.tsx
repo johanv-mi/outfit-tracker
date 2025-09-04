@@ -143,6 +143,7 @@ const TrainingForm: React.FC = () => {
     <form
       onSubmit={handleSubmit}
       className="max-w-3xl mx-auto p-8 bg-rose-300 border-4 border-black"
+      data-cy="training-form"
     >
       <h2 className="text-4xl font-extrabold mb-8 text-black uppercase tracking-tight border-b-4 border-black pb-2">
         Log Training Session
@@ -156,6 +157,7 @@ const TrainingForm: React.FC = () => {
           <input
             type="date"
             name="date"
+            data-cy="date-input"
             value={formData.date}
             onChange={handleChange}
             required
@@ -172,6 +174,7 @@ const TrainingForm: React.FC = () => {
           </label>
           <select
             name="weather"
+            data-cy="weather-select"
             value={formData.weather}
             onChange={handleChange}
             required
@@ -198,13 +201,17 @@ const TrainingForm: React.FC = () => {
           <input
             type="number"
             name="temperature"
+            data-cy="temperature-input"
             value={formData.temperature}
             onChange={handleChange}
             required
             className={getInputClassName("temperature")}
           />
           {errors.temperature && (
-            <p className="mt-1 text-red-700 font-bold text-sm">
+            <p
+              className="mt-1 text-red-700 font-bold text-sm"
+              data-cy="temperature-error"
+            >
               {errors.temperature}
             </p>
           )}
@@ -217,13 +224,17 @@ const TrainingForm: React.FC = () => {
           <input
             type="text"
             name="helmet"
+            data-cy="helmet-input"
             value={formData.helmet}
             onChange={handleChange}
             placeholder="e.g., Giro Aether"
             className={`${getInputClassName("helmet")} placeholder-black`}
           />
           {errors.helmet && (
-            <p className="mt-1 text-red-700 font-bold text-sm">
+            <p
+              className="mt-1 text-red-700 font-bold text-sm"
+              data-cy="helmet-error"
+            >
               {errors.helmet}
             </p>
           )}
@@ -236,6 +247,7 @@ const TrainingForm: React.FC = () => {
           <input
             type="text"
             name="jacket"
+            data-cy="jacket-input"
             value={formData.jacket}
             onChange={handleChange}
             placeholder="e.g., Castelli Perfetto"
@@ -255,6 +267,7 @@ const TrainingForm: React.FC = () => {
           <input
             type="text"
             name="jersey"
+            data-cy="jersey-input"
             value={formData.jersey}
             onChange={handleChange}
             placeholder="e.g., Team Sky Long Sleeve"
@@ -274,6 +287,7 @@ const TrainingForm: React.FC = () => {
           <input
             type="text"
             name="shorts"
+            data-cy="shorts-input"
             value={formData.shorts}
             onChange={handleChange}
             placeholder="e.g., Rapha Core Bib Shorts"
@@ -293,6 +307,7 @@ const TrainingForm: React.FC = () => {
           <input
             type="text"
             name="shoes"
+            data-cy="shoes-input"
             value={formData.shoes}
             onChange={handleChange}
             placeholder="e.g., Specialized S-Works"
@@ -312,6 +327,7 @@ const TrainingForm: React.FC = () => {
           <input
             type="text"
             name="gloves"
+            data-cy="gloves-input"
             value={formData.gloves}
             onChange={handleChange}
             placeholder="e.g., Castelli Diluvio"
@@ -331,6 +347,7 @@ const TrainingForm: React.FC = () => {
           <input
             type="text"
             name="accessories"
+            data-cy="accessories-input"
             value={formData.accessories}
             onChange={handleChange}
             placeholder="e.g., Leg warmers, arm warmers"
@@ -350,6 +367,7 @@ const TrainingForm: React.FC = () => {
         </label>
         <textarea
           name="notes"
+          data-cy="notes-textarea"
           value={formData.notes}
           onChange={handleChange}
           placeholder="How did this gear combination work?"
@@ -357,12 +375,18 @@ const TrainingForm: React.FC = () => {
           className={`${getInputClassName("notes")} placeholder-black`}
         />
         {errors.notes && (
-          <p className="mt-1 text-red-700 font-bold text-sm">{errors.notes}</p>
+          <p
+            className="mt-1 text-red-700 font-bold text-sm"
+            data-cy="notes-error"
+          >
+            {errors.notes}
+          </p>
         )}
       </div>
 
       <button
         type="submit"
+        data-cy="save-button"
         disabled={createSession.isPending}
         className="mt-8 w-full bg-black text-white py-3 px-6 border-4 border-black font-extrabold uppercase tracking-wide hover:bg-white hover:text-black transition-colors"
       >
@@ -370,7 +394,10 @@ const TrainingForm: React.FC = () => {
       </button>
 
       {createSession.error && (
-        <div className="mt-4 text-red-700 font-bold border-4 border-black p-2 bg-white">
+        <div
+          data-cy="form-error"
+          className="mt-4 text-red-700 font-bold border-4 border-black p-2 bg-white"
+        >
           Error: {createSession.error.message}
         </div>
       )}
