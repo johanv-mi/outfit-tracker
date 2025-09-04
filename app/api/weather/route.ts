@@ -10,8 +10,8 @@ function mapWeatherCode(code: number): "sunny" | "cloudy" | "rainy" | "snowy" {
 
 export async function GET() {
   try {
-    const latitude = 40.71;
-    const longitude = -74.01;
+    const latitude = 57.06;
+    const longitude = -12.15;
 
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
     const res = await fetch(url);
