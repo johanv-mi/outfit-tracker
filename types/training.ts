@@ -1,5 +1,5 @@
 export interface TrainingSession {
-  _id?: string;
+  id?: string;
   date: string;
   weather: string;
   temperature: number;

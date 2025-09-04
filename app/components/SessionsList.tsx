@@ -26,7 +26,7 @@ const SessionsList: React.FC = () => {
     return (
       <div className="max-w-4xl mx-auto p-8 border-4 border-black bg-white">
         <div className="text-center p-8 font-mono text-red-700 border-4 border-black">
-          ⚠️ Error loading sessions
+          Error loading sessions
           <p className="mt-2">{error.message}</p>
         </div>
       </div>
@@ -97,7 +97,7 @@ const SessionsList: React.FC = () => {
       <div className="grid gap-6">
         {sessions.map((session: TrainingSession) => (
           <div
-            key={String(session._id)}
+            key={String(session.id)}
             className="bg-white p-6 border-4 border-black font-mono"
           >
             <div className="flex justify-between items-start mb-4">
@@ -111,7 +111,7 @@ const SessionsList: React.FC = () => {
                 </span>
               </div>
               <button
-                onClick={() => handleDelete(session._id!)}
+                onClick={() => handleDelete(session.id!)}
                 disabled={deleteSession.isPending}
                 className="bg-black text-white px-3 py-1 border-4 border-black font-bold uppercase hover:bg-white hover:text-black transition-colors disabled:opacity-50"
               >
