@@ -11,7 +11,7 @@ describe("Training App with Weather API", () => {
     cy.wait("@getWeather");
   });
 
-  it("auto-fills weather, saves a session, and handles API failure gracefully", () => {
+  it("auto-fills weather, saves a session, and handles API failure", () => {
     cy.get("[data-cy=weather-select]").should("have.value", "sunny");
     cy.get("[data-cy=temperature-input]").should("have.value", "20");
 
